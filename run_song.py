@@ -20,7 +20,7 @@ def predict_knobs(stem_wav, model_path, level):
     import joblib
     import librosa
     import numpy as np
-    from expanded_features import extract_features
+    from model.expanded_features import extract_features
 
     bundle = joblib.load(model_path)  # only load models you trust
     sr = bundle["sample_rate"]
@@ -43,7 +43,7 @@ def main():
     src = ap.add_mutually_exclusive_group(required=True)
     src.add_argument("--stem", type=Path, help="guitar stem WAV (at least 5 s)")
     src.add_argument("--url", help="YouTube URL: runs pipeline.py first (download + stem split)")
-    ap.add_argument("--model", type=Path, default=Path("overdrive_model.joblib"))
+    ap.add_argument("--model", type=Path,default=Path("model/pod_bluesdriver_model_v2.joblib"))
     ap.add_argument("--level", type=float, default=0.5)
     ap.add_argument("--port", default=None, help="serial port of the Seed3; omit to only print the prediction")
     ap.add_argument("--dry-run", action="store_true")
