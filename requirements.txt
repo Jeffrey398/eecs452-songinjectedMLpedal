@@ -1,0 +1,2 @@
+# Includes yt-dlp's recommended dependencies for supported video sites.
+yt-dlp[default]>=2025.11.12
