@@ -44,8 +44,12 @@ def api_post(endpoint, key, payload=None, audio=None):
     except HTTPError as exc:
         exc.close()
         raise PipelineError(f"LALAL.AI {endpoint}: HTTP {exc.code}. Check API access, balance and request settings.") from None
-    except (URLError, TimeoutError, OSError):
-        raise PipelineError(f"Network failure at {endpoint}. A submitted job may still be running; use --task-id if available.") from None
+    # except (URLError, TimeoutError, OSError):
+    #     raise PipelineError(f"Network failure at {endpoint}. A submitted job may still be running; use --task-id if available.") from None
+    except (URLError, TimeoutError, OSError) as exc:
+        raise PipelineError(
+            f"Network failure at {endpoint}: {type(exc).__name__}: {exc}"
+        ) from None
     except ValueError:
         raise PipelineError("LALAL.AI returned invalid JSON.") from None
 

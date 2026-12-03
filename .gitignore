@@ -8,7 +8,8 @@ venv/
 trainingData/
 
 # Generated ML artifacts
-*.joblib
+
 
 # Generated feature datasets
 song_features.csv.DS_Store
+demo/*.mp3
